@@ -1,0 +1,481 @@
+---
+title: "1 - Introduction"
+subtitle: "FDE 713 - Statistics in Food Science and Engineering"
+institute: "Spring 2025-2026"
+author: "Dr. Önay B. Doğan"
+format:
+  revealjs:
+    theme: serif
+    header-includes: |
+      <style>
+        .reveal, .reveal .slides { background: #ffffff !important;}
+      </style>
+    fontsize: 24pt
+    embed-resources: true
+    self-contained-math: true
+    chalkboard: false
+    touch: false
+    controls: true
+    code-tools:
+      source: true
+      toggle: false
+      caption: none
+slide-number: true
+---
+
+## Statistics in Food Science & Engineering
+
+### The Student's t-test
+
+![William Sealy Gosset, Chemist & Brewer](images/williamgosset.png)
+
+## Why statistics in food science?
+
+
+-   Food decisions are made with **instrumental**, **sensory**, and **consumer** data.
+-   Statistics helps you:
+    -   summarize evidence
+    -   quantify uncertainty
+    -   compare processes/products
+    -   validate measurement systems
+    -   make defensible decisions
+
+
+
+
+## Scientific research workflow
+
+:::: {.columns}
+
+::: {.column width="50%"}
+### Deductive approach
+
+* Events are objective, concrete and measureable (physical/chemical/biological).
+
+* Instrumental analysis and quantitative sensory testing.
+:::
+
+::: {.column width="50%"}
+### Inductive approach
+
+* Phenomena are socially constructed.
+* Data is often qualitative.
+* Consumer focus groups and interviews.
+:::
+
+::::
+
+
+![](images/sciworkflow.png)
+
+## Scientific research workflow
+
+:::: {.columns}
+
+::: {.column width="50%"}
+### Deductive approach (Positivist)
+
+(@) Theory
+(@) Hypothesis
+(@) Empirical observation
+(@) Confirmation
+
+
+:::
+
+::: {.column width="50%"}
+### Inductive approach (Phenomenological)
+
+(@) Observation
+(@) Patterns
+(@) Tentative hypothesis
+(@) Theory
+
+:::
+
+::::
+
+
+![](images/sciworkflow.png)
+
+
+## Sources of data
+
+![](images/datatypes.png)
+
+
+## Types of data
+
+![](images/qualquant.png)
+
+## Levels of measurement (NOIR)
+
+![](images/NOIR.png)
+
+## Data types → typical tests (preview)
+
+| Outcome type | Example                 | Typical analysis                      |
+|--------------|-------------------------|---------------------------------------|
+| Nominal      | Listeria detected (Y/N) | $\chi^2$ / Fisher                   |
+| Ordinal      | 9-pt liking             | non-parametric tests; sometimes ANOVA |
+| Continuous   | pH, aw, hardness        | t-test/ANOVA/regression               |
+| Counts       | colonies                | Poisson/NegBin models; or transforms  |
+
+
+
+## Descriptive statistics
+
+### Why descriptives first?
+
+Before “tests”: - check ranges, missingness, outliers - visualize distributions - quantify variability - detect data issues early
+
+### Core summaries
+
+-   Central tendency: mean, median, mode
+-   Spread: range, IQR, variance, SD
+-   Uncertainty of estimates: SE, CI, variance
+-   Shape: skewness/kurtosis
+
+## A random example dataset
+
+
+```{r}
+#| echo: true
+set.seed(123)
+n <- 80
+food <- data.frame(
+  supplier = sample(c("S1","S2","S3"), n, replace = TRUE),
+  detected = rbinom(n, 1, 0.18),                  # nominal (0/1)
+  liking = sample(1:9, n, replace = TRUE),        # ordinal
+  moisture = rnorm(n, 12.5, 0.9)                  # continuous (ratio)
+)
+food$detected <- factor(food$detected, levels=c(0,1), labels=c("No","Yes"))
+head(food)
+
+```
+
+
+## Descriptive analysis of the example data
+
+```{r}
+#| echo: true
+#| code-fold: true
+
+library(ggplot2)
+summary(food$moisture)
+
+ggplot(food, aes(moisture)) +
+  geom_histogram(bins = 20) +
+  geom_density()+
+  labs(title = "Moisture distribution", x = "Moisture (%)", y = "Count")
+```
+
+
+
+## Descriptive analysis of the example data
+```{r}
+#| echo: true
+#| code-fold: true
+
+ggplot(food, aes(supplier, moisture)) +
+  geom_boxplot() +
+  labs(title = "Moisture by supplier", x = "Supplier", y = "Moisture (%)")
+```
+
+## Measures of central tendency
+
+
+![](images/centraltendency.png)
+
+
+## Measures of central tendency
+
+![](images/centraltendency2.png)
+
+
+## Important measures
+
+- **Expected value (population mean, ($\mu$) or ($E[X]$))**
+  - The long-run average value of a variable in the population  
+  - A fixed but unknown target  
+  - Food examples:  
+    - True mean moisture of a supplier  
+    - True microbial concentration  
+    - True consumer liking  
+    
+## Important measures
+- **Variance ($\sigma^2$)**
+  - Measures variability of observations around the mean  
+  - Defined as the average squared deviation from the mean  
+  
+
+## Sources of error
+
+
+
+
+$$
+\sigma^2 = Var[X]= E[(X - \mu)^2]
+$$
+
+- Why squared?
+  - Avoids positive and negative values cancelling
+  - Gives more weight to large deviations
+  - Important in risk and uncertainty modelling  
+
+
+## Important measures
+
+- **Standard deviation (SD)**
+  - Variability of **individual observations** around the mean  
+  - Reflects biological, process and measurement variability  
+  - Large SD → heterogeneous raw material or unstable process  
+
+- **Standard error (SE)**
+  - Uncertainty in the **estimate of the mean**  
+  - Reflects how precisely the sample mean estimates the population mean  
+  - Decreases as sample size increases  
+
+$$
+SE = \frac{SD}{\sqrt{n}}
+$$
+
+- **Key intuition**
+  - SD → variability of the food system  
+  - SE → uncertainty in our estimate  
+  
+  
+## Important measures
+
+- **Confidence interval (CI)**
+  - A range of plausible values for the true mean  
+  - Combines expected value and uncertainty  
+
+$$
+CI_{95\%} = \bar{x} \pm t_{0.975,\,n-1} \times SE
+$$
+
+- Interpretation:
+  - The true mean is fixed  
+  - The interval varies across repeated samples  
+
+## CI vs. the sample size (n)
+
+
+```{r}
+#| echo: true
+#| code-fold: true
+ 
+set.seed(713)
+
+mu_true <- 50
+sigma_true <- 10
+
+B <- 2000
+ns <- c(3,5,10,20,30,50,80,120)
+
+simulate_ci <- function(n){
+  widths <- numeric(B)
+  for(b in 1:B){
+    x <- rnorm(n, mu_true, sigma_true)
+    s <- sd(x)
+    se <- s / sqrt(n)
+    tcrit <- qt(0.975, n-1)
+    widths[b] <- 2*tcrit*se
+  }
+  data.frame(n=n, width=widths)
+}
+
+sim <- do.call(rbind, lapply(ns, simulate_ci))
+
+library(ggplot2)
+
+summary_width <- aggregate(width ~ n, sim, mean)
+
+ggplot(summary_width, aes(n, width)) +
+  geom_line() +
+  geom_point(size=2) +
+  labs(title="CI width decreases with sample size",
+       x="Sample size",
+       y="Average CI width")
+```
+
+
+## Sources of error
+
+![](images/sourceoferror.png)
+
+## Accuracy vs. precision
+
+![](images/precision.png)
+
+
+# Data visualization
+
+## Simulated data
+
+``` {r}
+#| echo: true
+#| code-fold: true
+
+library(ggplot2)
+library(dplyr)
+library(corrplot)
+
+set.seed(713)
+
+food2 <- data.frame(
+  supplier = factor(rep(c("A", "B", "C"), each = 50)),
+  moisture = c(rnorm(50, 52, 4),
+               rnorm(50, 48, 5),
+               rnorm(50, 50, 3)),
+  fat = rnorm(150, 10, 2),
+  protein = rnorm(150, 20, 3),
+  pH = rnorm(150, 6.2, 0.3),
+  time = rep(1:50, 3)
+)
+
+head(food2)
+```
+
+## Histogram
+
+``` {r}
+ggplot(food2, aes(moisture)) +
+  geom_histogram(bins = 20, fill = "steelblue", color = "black")
+```
+
+## Density plot
+
+``` {r}
+ggplot(food2, aes(moisture, fill = supplier)) +
+  geom_density(alpha = 0.4)
+```
+
+## Histogram + density
+
+``` {r}
+ggplot(food2, aes(moisture)) +
+  geom_histogram(aes(y = ..density..), bins = 20,
+                 fill = "grey", color = "black") +
+  geom_density(color = "blue", linewidth = 1)
+```
+
+## Boxplot
+
+``` {r}
+ggplot(food2, aes(supplier, moisture)) +
+  geom_boxplot(fill = "lightblue")
+```
+
+## Violin plot
+
+``` {r}
+ggplot(food2, aes(supplier, moisture, fill = supplier)) +
+  geom_violin(alpha = 0.6)
+```
+
+## Violin + boxplot
+
+``` {r}
+ggplot(food2, aes(supplier, moisture, fill = supplier)) +
+  geom_violin(alpha = 0.4) +
+  geom_boxplot(width = 0.2, color = "black")
+```
+
+## Scatterplot
+
+``` {r}
+ggplot(food2, aes(fat, protein)) +
+  geom_point()
+```
+
+## Scatterplot with regression
+
+``` {r}
+ggplot(food2, aes(fat, protein)) +
+  geom_point() +
+  geom_smooth(method = "lm")
+```
+
+## Scatterplot by supplier
+
+``` {r}
+ggplot(food2, aes(fat, protein, color = supplier)) +
+  geom_point()
+```
+
+## Correlation matrix
+
+``` {r}
+numeric_data <- food2 %>%
+  select(moisture, fat, protein, pH)
+
+corrplot(cor(numeric_data), method = "color")
+```
+
+## Faceted histogram
+
+``` {r}
+ggplot(food2, aes(moisture)) +
+  geom_histogram(bins = 20, fill = "steelblue") +
+  facet_wrap(~supplier)
+```
+
+## Time series
+
+``` {r}
+ggplot(food2, aes(time, moisture, color = supplier)) +
+  geom_line()
+```
+
+## Jitter plot
+
+``` {r}
+ggplot(food2, aes(supplier, moisture)) +
+  geom_jitter(width = 0.2, alpha = 0.6)
+```
+
+## Heatmap (2D binning)
+
+``` {r}
+ggplot(food2, aes(moisture, fat)) +
+  stat_bin2d()
+```
+
+
+
+
+## Misleading statistics
+
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![](images/huff.png)
+:::
+
+::: {.column width="50%"}
+![](images/huff2.png)
+:::
+
+::::
+
+
+
+
+## Misleading statists
+![](images/globalwarming.gif)
+
+
+
+
+## Misleading statistics
+
+More examples:
+
+<https://www.statisticshowto.com/probability-and-statistics/descriptive-statistics/misleading-graphs/>
+
+<https://en.wikipedia.org/wiki/Misleading_graph>
+
+

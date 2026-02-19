@@ -1,0 +1,202 @@
+---
+title: "FDE713 – Statistics in Food Science"
+subtitle: "Spring 2025"
+author: "Assist. Prof. Dr. Önay Burak Doğan"
+format:
+  pdf:
+    geometry:
+      - top=2cm
+      - bottom=2cm
+---
+
+## Course Information
+
+**Course Code:** 5730713  
+**Course Section:** 1  
+**Course Title:** SPECIAL TOPICS IN FOOD ENGINEERING: STATISTICS IN FOOD SCIENCE  
+**Credit:** 3  
+**ECTS:** 8  
+
+**Schedule:** Wednesday, 09:40 – 12:30, FD1  
+
+**Prerequisites:** None  
+
+### Course Description
+
+Food science and engineering data structures, data analysis and visualization; statistical inference; sensory data analysis, shelf-life evaluation; epidemiological principles in foodborne disease; study designs; multivariate methods; practical applications using R; interpretation and critical evaluation of data in food systems.
+
+---
+
+## Instructor Information
+
+**Name:** Assist. Prof. Dr. Önay Burak Doğan  
+**Office:** Z-09 (Ext: 5640)  
+**Email:** odogan@metu.edu.tr  
+**Office Hours:** By appointment in office or through Microsoft Teams.  
+
+---
+
+## Course Objectives
+
+At the end of this course, students will be able to:
+
+- Understand and apply core statistical concepts to food science and engineering problems.
+- Design experiments and sampling plans for food quality, safety, and processing studies.
+- Analyze food safety and quality data using appropriate statistical methods.
+- Interpret and critically evaluate results from hypothesis tests, regression models, and multivariate analyses.
+- Evaluate diagnostic methods through sensitivity, specificity, and detection limits.
+- Use R to manage data, perform analyses, and generate meaningful visualizations.
+- Develop a quantitative, evidence-based perspective on data-driven decision making in food systems.
+
+---
+
+## Course Learning Outcomes
+
+Upon successful completion of the course, students will be able to:
+
+1. Apply statistical reasoning to food safety, quality, and process optimization.
+2. Design statistically sound studies and sampling plans.
+3. Use statistical software to analyze food science data.
+4. Critically interpret scientific literature and experimental results.
+5. Evaluate uncertainty and variability in food systems.
+6. Communicate quantitative findings effectively.
+
+---
+
+## Program Outcomes Matrix (Summary)
+
+This course contributes to the following graduate program outcomes:
+
+- Conceptualization and analytical thinking  
+- Experimental design and data interpretation  
+- Communication skills  
+- Ethical responsibility  
+- Lifelong learning  
+- Teamwork and professional development  
+
+---
+
+## Instructional Methods
+
+- Lectures  
+- Case studies from food safety and quality  
+- Hands-on statistical computing using R  
+- Discussion of real datasets  
+- Critical evaluation of published research  
+- Student-led analysis and interpretation  
+
+---
+
+## Tentative Weekly Outline
+
+### Week 1 – Introduction
+
+- Statistics in Food Science and Engineering  
+- Experimental design and epidemiology  
+- Data structures  
+- Data summaries and visualization  
+
+### Week 2 – Foundational Statistics
+
+- Statistical inference  
+- Mathematical statistics  
+- Classical tests  
+- Association, correlation, regression  
+
+### Week 3 – Statistical Computing
+
+- Introduction to R  
+- Tidyverse and reproducible workflows  
+
+### Week 4 – Applications in Food Quality
+
+- Instrumental data  
+- Statistical process control  
+- Sensory data  
+- Shelf-life analysis  
+- Case studies  
+
+### Week 5 – Epidemiology in Food and Nutrition
+
+- Basic epidemiological principles  
+- Study designs  
+- Logistic and Poisson regression  
+- Multiple regression  
+- Case studies  
+
+### Week 6 – Microbial Food Safety Applications
+
+- Statistical aspects of food microbiology  
+- Sampling plans  
+- Predictive microbiology  
+- Quantitative microbial risk assessment  
+- Case studies  
+
+### Week 7 – Diagnostic Methods
+
+- Limit of detection and quantification  
+- Sensitivity and specificity  
+- ROC curves  
+- Method validation  
+
+### Week 8 – Multivariate Methods
+
+- Multivariate regression  
+- MANOVA  
+- PCA  
+- Factor and cluster analysis  
+- Case studies  
+
+---
+
+## Course Textbooks
+
+- Pripp, A.H. *Statistics in Food Science and Nutrition.* Springer (2013)  
+- Bower, J.A. *Statistical Methods for Food Science.* Wiley (2013)  
+
+---
+
+## Supplementary Readings
+
+- Ares, G. *Mathematical and Statistical Methods in Food Science and Technology.* Wiley (2013)  
+- WHO/FAO. *Microbiological Risk Assessment Guidance for Food.* MRA Series 36 (2021)  
+- WHO/FAO. *Statistical Aspects of Microbiological Criteria Related to Foods.* MRA Series 24 (2016)  
+- Perez-Rodriguez & Valero. *Predictive Microbiology in Foods.* Springer (2012)  
+- Long & Teetor. *R Cookbook.* https://rc2e.com/  
+- Chang. *R Graphics Cookbook.* https://r-graphics.org/  
+
+---
+
+## Assessment of Student Learning
+
+Assessment will be based on:
+
+- Homework and applied assignments  
+- Data analysis projects  
+- Case study interpretation  
+- Final project or report  
+
+Details will be announced during the semester.
+
+---
+
+## Course Policies
+
+- Active participation is expected.
+- Students are encouraged to use real datasets related to their thesis.
+- Late submissions may be penalized unless prior arrangements are made.
+
+---
+
+## Academic Honesty
+
+The METU Honour Code applies:
+
+> Every member of the METU community adopts the honour code as a core principle of academic life. Members are reliable, responsible, and honourable, embracing only the success they deserve and acting with integrity in the use and presentation of facts, data, and documents.
+
+---
+
+## Students with Disabilities
+
+Students who need academic adjustments should contact the METU Disability Support Office as soon as possible.  
+For details: https://engelsiz.metu.edu.tr
